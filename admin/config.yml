@@ -1,0 +1,78 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+locale: "zh_Hans"
+
+collections:
+  - name: "settings"
+    label: "店铺设置"
+    files:
+      - name: "site"
+        label: "首页与主播"
+        file: "data/site.json"
+        format: "json"
+        fields:
+          - { label: "店铺名", name: "brandName", widget: "string" }
+          - { label: "品牌首字母", name: "brandMark", widget: "string" }
+          - { label: "页面标题后缀", name: "titleSuffix", widget: "string" }
+          - { label: "网站描述", name: "description", widget: "text" }
+          - { label: "货币", name: "currency", widget: "string", default: "EUR" }
+          - { label: "数字地区格式", name: "locale", widget: "string", default: "de-DE" }
+          - { label: "TikTok 链接", name: "tiktokUrl", widget: "string" }
+          - label: "首页主视觉"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "小标题", name: "eyebrow", widget: "string" }
+              - { label: "大标题", name: "title", widget: "string" }
+              - { label: "介绍文字", name: "body", widget: "text" }
+          - label: "AI 主播区"
+            name: "host"
+            widget: "object"
+            fields:
+              - { label: "小标题", name: "eyebrow", widget: "string" }
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "介绍文字", name: "body", widget: "text" }
+          - label: "AI 主播话术"
+            name: "scripts"
+            widget: "object"
+            fields:
+              - { label: "短视频", name: "short", widget: "text" }
+              - { label: "直播", name: "live", widget: "text" }
+              - { label: "评论回复", name: "reply", widget: "text" }
+
+  - name: "catalog"
+    label: "商品管理"
+    files:
+      - name: "products"
+        label: "商品列表"
+        file: "data/products.json"
+        format: "json"
+        fields:
+          - label: "商品"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.id}} · {{fields.name}}"
+            fields:
+              - { label: "商品编号", name: "id", widget: "string" }
+              - { label: "商品名称", name: "name", widget: "string" }
+              - { label: "标签", name: "tag", widget: "string" }
+              - label: "分类"
+                name: "category"
+                widget: "list"
+                default: ["all"]
+                field: { label: "分类值", name: "value", widget: "string" }
+                hint: "可用：all、work、weekend、live"
+              - { label: "价格", name: "price", widget: "number", value_type: "float", min: 0 }
+              - { label: "商品图片", name: "image", widget: "image" }
+              - { label: "描述", name: "description", widget: "text" }
+              - label: "颜色"
+                name: "colors"
+                widget: "list"
+                fields:
+                  - { label: "颜色名", name: "name", widget: "string" }
+                  - { label: "色值", name: "hex", widget: "color" }

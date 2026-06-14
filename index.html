@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LUNARO Bags | 包包店铺</title>
+    <meta
+      name="description"
+      content="A polished handbag storefront with TikTok-ready AI host scripts."
+    >
+    <link rel="preload" href="assets/hero-bags.png" as="image">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="LUNARO 首页">
+        <span class="brand-mark">L</span>
+        <span>LUNARO</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#shop">包款</a>
+        <a href="#host">AI 主播</a>
+        <a href="#checkout">下单</a>
+      </nav>
+      <button class="icon-button cart-open" type="button" aria-label="打开购物袋">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M7 8h10l1 12H6L7 8Z"></path>
+          <path d="M9 8a3 3 0 0 1 6 0"></path>
+        </svg>
+        <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">New handbag edit</p>
+          <h1 id="heroTitle">LUNARO Bags</h1>
+          <p>
+            日常通勤、周末出门、直播热卖款，一页集中展示。示例商品可替换成你的真实包包照片、价格和库存。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#shop">看包款</a>
+            <a class="secondary-link" href="#host">AI 主播脚本</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/hero-bags.png" alt="三款无品牌手袋陈列在明亮桌面上">
+        </figure>
+      </section>
+
+      <section class="shop-section" id="shop" aria-labelledby="shopTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Shop</p>
+          <h2 id="shopTitle">精选包款</h2>
+          <div class="segmented-control" aria-label="筛选包款">
+            <button class="active" type="button" data-filter="all">全部</button>
+            <button type="button" data-filter="work">通勤</button>
+            <button type="button" data-filter="weekend">周末</button>
+            <button type="button" data-filter="live">直播热卖</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="host-section" id="host" aria-labelledby="hostTitle">
+        <div class="host-media">
+          <img src="assets/ai-host.png" alt="虚拟 AI 时尚主播在包包展示台前介绍商品">
+        </div>
+        <div class="host-copy">
+          <p class="eyebrow">TikTok AI Host</p>
+          <h2 id="hostTitle">AI 主播卖包台</h2>
+          <p>
+            角色定位：清楚标注为 AI 生成主播，专门介绍材质、容量、搭配和限时库存，不冒充真人，不使用名人脸或声音。
+          </p>
+          <div class="script-panel">
+            <div class="script-tabs" aria-label="主播话术类型">
+              <button class="active" type="button" data-script="short">短视频</button>
+              <button type="button" data-script="live">直播</button>
+              <button type="button" data-script="reply">评论回复</button>
+            </div>
+            <p id="scriptText"></p>
+          </div>
+          <div class="host-checks" aria-label="AI 主播合规点">
+            <span>AI 标注</span>
+            <span>真实商品图</span>
+            <span>不夸大承诺</span>
+            <span>人工确认订单</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="checkout-section" id="checkout" aria-labelledby="checkoutTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Order</p>
+          <h2 id="checkoutTitle">下单路径</h2>
+        </div>
+        <div class="order-steps">
+          <article>
+            <strong>1</strong>
+            <h3>网页选款</h3>
+            <p>顾客在这里看款式、颜色和价格。</p>
+          </article>
+          <article>
+            <strong>2</strong>
+            <h3>TikTok 引流</h3>
+            <p>短视频和直播挂同款编号，引导到店铺或 TikTok Shop。</p>
+          </article>
+          <article>
+            <strong>3</strong>
+            <h3>确认付款</h3>
+            <p>接入 Shopify、Stripe、PayPal 或 TikTok Shop 后即可正式收款。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="购物袋" aria-hidden="true">
+      <div class="cart-panel">
+        <div class="cart-top">
+          <div>
+            <p class="eyebrow">Bag</p>
+            <h2>购物袋</h2>
+          </div>
+          <button class="icon-button cart-close" type="button" aria-label="关闭购物袋">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 6l12 12"></path>
+              <path d="M18 6L6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary">
+          <div>
+            <span>合计</span>
+            <strong id="cartTotal">€0</strong>
+          </div>
+          <button id="copyOrder" class="primary-link full" type="button">
+            复制下单信息
+          </button>
+          <a id="checkoutLink" class="secondary-link full" href="https://www.tiktok.com/@yourshop" target="_blank" rel="noreferrer">
+            打开 TikTok 店铺
+          </a>
+          <button id="clearCart" class="secondary-button" type="button">清空购物袋</button>
+          <p id="cartStatus" class="cart-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </aside>
+
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on("init", (user) => {
+          if (!user) {
+            window.netlifyIdentity.on("login", () => {
+              document.location.href = "/admin/";
+            });
+          }
+        });
+      }
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
