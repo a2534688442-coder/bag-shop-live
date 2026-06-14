@@ -1,2 +1,5 @@
-/admin  /admin/  301
-/*      /index.html  200
+/api/storefront  /.netlify/functions/storefront  200
+/api/admin-data  /.netlify/functions/admin-data  200
+/admin   /manage/  301
+/admin/* /manage/  200
+/*       /index.html  200

@@ -353,10 +353,16 @@ document.querySelectorAll("[data-script]").forEach((button) => {
 });
 
 async function boot() {
-  const [siteData, productData] = await Promise.all([
-    loadJson("data/site.json", fallbackSite),
-    loadJson("data/products.json", { products: fallbackProducts })
-  ]);
+  const remoteData = await loadJson("/api/storefront", null);
+  let siteData = remoteData?.site;
+  let productData = remoteData?.products ? { products: remoteData.products } : null;
+
+  if (!siteData || !productData) {
+    [siteData, productData] = await Promise.all([
+      loadJson("data/site.json", fallbackSite),
+      loadJson("data/products.json", { products: fallbackProducts })
+    ]);
+  }
 
   site = {
     ...fallbackSite,

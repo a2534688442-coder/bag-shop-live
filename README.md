@@ -15,7 +15,7 @@
 - 购物袋
 - TikTok 私信下单文案
 - AI 主播短视频、直播、评论回复话术
-- `/admin/` 更新后台配置
+- `/manage/` 简单更新后台
 - Netlify 发布配置
 
 ## 替换成你的真实店铺
@@ -31,7 +31,15 @@
 
 ## 后续更新
 
-主要更新这两个文件：
+推荐打开后台更新：
+
+- `https://impenza.netlify.app/manage/`
+
+第一次启用后台看：
+
+- `SIMPLE-MANAGE-SETUP.md`
+
+备用方式是更新这两个文件：
 
 - `data/products.json`
 - `data/site.json`

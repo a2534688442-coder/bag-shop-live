@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>店铺管理 | LUNARO</title>
+    <link rel="stylesheet" href="manage.css">
+  </head>
+  <body>
+    <header class="manage-header">
+      <div>
+        <p>Store Manager</p>
+        <h1>店铺管理</h1>
+      </div>
+      <a href="/" target="_blank" rel="noreferrer">打开网站</a>
+    </header>
+
+    <main>
+      <section class="login-panel" id="loginPanel">
+        <h2>管理员登录</h2>
+        <p>输入你在 Netlify 里设置的管理密码。这个密码不会显示在网站代码里。</p>
+        <div class="login-row">
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="管理密码">
+          <button id="loginButton" type="button">进入后台</button>
+        </div>
+      </section>
+
+      <section class="editor hidden" id="editor">
+        <nav class="tabs" aria-label="管理区域">
+          <button class="active" type="button" data-tab="settings">店铺设置</button>
+          <button type="button" data-tab="products">商品管理</button>
+          <button type="button" data-tab="scripts">AI 主播</button>
+        </nav>
+
+        <form id="shopForm">
+          <div class="tab-panel" data-panel="settings">
+            <div class="panel-heading">
+              <h2>店铺设置</h2>
+              <p>改店名、首页文字、TikTok 链接。</p>
+            </div>
+            <div class="form-grid">
+              <label>店铺名<input name="brandName"></label>
+              <label>品牌首字母<input name="brandMark"></label>
+              <label>货币<input name="currency"></label>
+              <label>价格格式<input name="locale"></label>
+              <label class="wide">TikTok 链接<input name="tiktokUrl"></label>
+              <label class="wide">首页小标题<input name="hero.eyebrow"></label>
+              <label class="wide">首页大标题<input name="hero.title"></label>
+              <label class="wide">首页介绍<textarea name="hero.body"></textarea></label>
+              <label class="wide">AI 主播区标题<input name="host.title"></label>
+              <label class="wide">AI 主播区介绍<textarea name="host.body"></textarea></label>
+            </div>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="products">
+            <div class="panel-heading split">
+              <div>
+                <h2>商品管理</h2>
+                <p>改包名、价格、颜色、图片地址。</p>
+              </div>
+              <button id="addProduct" class="secondary" type="button">添加商品</button>
+            </div>
+            <div id="productsEditor" class="products-editor"></div>
+          </div>
+
+          <div class="tab-panel hidden" data-panel="scripts">
+            <div class="panel-heading">
+              <h2>AI 主播话术</h2>
+              <p>这些话术会显示在网站的 AI 主播区域。</p>
+            </div>
+            <div class="form-grid">
+              <label class="wide">短视频话术<textarea name="scripts.short"></textarea></label>
+              <label class="wide">直播话术<textarea name="scripts.live"></textarea></label>
+              <label class="wide">评论回复<textarea name="scripts.reply"></textarea></label>
+            </div>
+          </div>
+
+          <div class="save-bar">
+            <p id="statusText" aria-live="polite"></p>
+            <button id="saveButton" type="submit">保存并更新网站</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="manage.js"></script>
+  </body>
+</html>
