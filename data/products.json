@@ -3,11 +3,11 @@
     {
       "id": "L01",
       "name": "Marina 肩背包",
-      "tag": "通勤款",
+      "tag": "光面真皮",
       "category": ["all", "work", "live"],
       "price": 89,
       "image": "assets/structured-shoulder.png",
-      "description": "硬挺包型，适合手机、钱包、口红和小平板。",
+      "description": "光面牛皮、硬挺包型，适合手机、钱包、口红和小平板。",
       "colors": [
         { "name": "焦糖棕", "hex": "#9b542f" },
         { "name": "黑色", "hex": "#232323" },
@@ -16,12 +16,12 @@
     },
     {
       "id": "L02",
-      "name": "Mila 托特包",
+      "name": "Mila 真皮托特包",
       "tag": "大容量",
       "category": ["all", "work", "weekend"],
       "price": 76,
       "image": "assets/canvas-tote.png",
-      "description": "帆布拼皮，适合上班、上课、短途旅行。",
+      "description": "大容量托特结构，可按订单改成全真皮、拼皮或不同五金方案。",
       "colors": [
         { "name": "燕麦米", "hex": "#dfd0b3" },
         { "name": "橄榄绿", "hex": "#657662" },
@@ -30,12 +30,12 @@
     },
     {
       "id": "L03",
-      "name": "Nora 相机包",
+      "name": "Nora 真皮相机包",
       "tag": "周末款",
       "category": ["all", "weekend", "live"],
       "price": 59,
       "image": "assets/crossbody.png",
-      "description": "轻巧斜挎，拉链开合，直播间最容易讲清楚的百搭款。",
+      "description": "轻巧真皮斜挎，拉链开合，适合日常出门和短视频展示。",
       "colors": [
         { "name": "灰褐色", "hex": "#9a8372" },
         { "name": "莓果红", "hex": "#904e55" },

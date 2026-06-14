@@ -189,6 +189,23 @@ h3 {
   color: var(--muted);
 }
 
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.hero-proof span {
+  padding: 7px 10px;
+  border: 1px solid rgba(73, 107, 91, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--sage-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -247,6 +264,7 @@ h3 {
 }
 
 .shop-section,
+.craft-section,
 .checkout-section {
   padding: clamp(48px, 7vw, 90px) clamp(16px, 4vw, 52px);
 }
@@ -466,6 +484,37 @@ h3 {
   font-weight: 800;
 }
 
+.craft-section {
+  background: #f1f4ef;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.craft-grid article {
+  min-height: 220px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.craft-grid span {
+  display: inline-flex;
+  margin-bottom: 34px;
+  color: var(--clay);
+  font-weight: 900;
+}
+
+.craft-grid p {
+  color: var(--muted);
+}
+
 .order-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -621,6 +670,7 @@ h3 {
 
   .section-heading,
   .product-grid,
+  .craft-grid,
   .order-steps {
     grid-template-columns: 1fr;
   }
@@ -647,10 +697,11 @@ h3 {
     height: 30px;
   }
 
-  .hero,
-  .shop-section,
-  .host-section,
-  .checkout-section {
+    .hero,
+    .shop-section,
+    .craft-section,
+    .host-section,
+    .checkout-section {
     padding-inline: 14px;
   }
 

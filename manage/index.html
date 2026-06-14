@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>店铺管理 | LUNARO</title>
+    <title>店铺管理 | IMPENZA</title>
     <link rel="stylesheet" href="manage.css">
   </head>
   <body>
@@ -30,14 +30,13 @@
         <nav class="tabs" aria-label="管理区域">
           <button class="active" type="button" data-tab="settings">店铺设置</button>
           <button type="button" data-tab="products">商品管理</button>
-          <button type="button" data-tab="scripts">AI 主播</button>
         </nav>
 
         <form id="shopForm">
           <div class="tab-panel" data-panel="settings">
             <div class="panel-heading">
               <h2>店铺设置</h2>
-              <p>改店名、首页文字、TikTok 链接。</p>
+              <p>改店名、首页文字、主图和 TikTok 联系入口。</p>
             </div>
             <div class="form-grid">
               <label>店铺名<input name="brandName"></label>
@@ -48,8 +47,8 @@
               <label class="wide">首页小标题<input name="hero.eyebrow"></label>
               <label class="wide">首页大标题<input name="hero.title"></label>
               <label class="wide">首页介绍<textarea name="hero.body"></textarea></label>
-              <label class="wide">AI 主播区标题<input name="host.title"></label>
-              <label class="wide">AI 主播区介绍<textarea name="host.body"></textarea></label>
+              <label class="wide">首页主图地址<input name="hero.image"></label>
+              <label class="wide">首页主图说明<input name="hero.imageAlt"></label>
             </div>
           </div>
 
@@ -62,18 +61,6 @@
               <button id="addProduct" class="secondary" type="button">添加商品</button>
             </div>
             <div id="productsEditor" class="products-editor"></div>
-          </div>
-
-          <div class="tab-panel hidden" data-panel="scripts">
-            <div class="panel-heading">
-              <h2>AI 主播话术</h2>
-              <p>这些话术会显示在网站的 AI 主播区域。</p>
-            </div>
-            <div class="form-grid">
-              <label class="wide">短视频话术<textarea name="scripts.short"></textarea></label>
-              <label class="wide">直播话术<textarea name="scripts.live"></textarea></label>
-              <label class="wide">评论回复<textarea name="scripts.reply"></textarea></label>
-            </div>
           </div>
 
           <div class="save-bar">

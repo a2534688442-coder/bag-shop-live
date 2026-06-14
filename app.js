@@ -1,28 +1,17 @@
 const fallbackSite = {
-  brandName: "LUNARO",
-  brandMark: "L",
-  titleSuffix: "包包店铺",
-  description: "一个可长期发布和更新的包包店铺网站。",
+  brandName: "IMPENZA",
+  brandMark: "I",
+  titleSuffix: "真皮手袋工厂",
+  description: "IMPENZA 真皮手袋工厂，展示皮料、工艺、包款和定制能力。",
   currency: "EUR",
   locale: "de-DE",
   tiktokUrl: "https://www.tiktok.com/@yourshop",
   hero: {
-    eyebrow: "New handbag edit",
-    title: "LUNARO Bags",
-    body: "日常通勤、周末出门、直播热卖款，一页集中展示。这里可以替换成你的真实包包照片、价格和库存。"
-  },
-  host: {
-    eyebrow: "TikTok AI Host",
-    title: "AI 主播卖包台",
-    body: "角色定位：清楚标注为 AI 生成主播，专门介绍材质、容量、搭配和库存，不冒充真人，不使用名人脸或声音。"
-  },
-  scripts: {
-    short:
-      "大家好，我是 LUNARO 的 AI 主播。今天这只 L01 肩背包主打通勤：硬挺、不塌、手机钱包都能放。视频里是实拍款式，AI 只负责讲解。想看容量，把“容量”打在评论区。",
-    live:
-      "欢迎进来，我是 AI 生成的讲解主播，订单由真人客服确认。先看 L02 托特包，帆布拼皮，重量轻，大容量。现在展示内袋和肩带长度，想要米色扣 1，想要绿色扣 2。",
-    reply:
-      "这款适合 13 英寸以下小平板，日常通勤没有问题。颜色以商品实拍和客服确认为准，我可以继续给你对比 L01 和 L03 的容量。"
+    eyebrow: "Genuine leather handbag factory",
+    title: "IMPENZA Leather Bags",
+    body: "专注真皮女包生产，展示皮料、车缝、五金和成品质感。适合品牌、电商、TikTok 卖家选款和定制。",
+    image: "assets/hero-smooth-leather-workshop.png",
+    imageAlt: "光面真皮手袋、裁片、五金和车缝设备陈列在工厂工作台上"
   }
 };
 
@@ -30,11 +19,11 @@ const fallbackProducts = [
   {
     id: "L01",
     name: "Marina 肩背包",
-    tag: "通勤款",
+    tag: "光面真皮",
     category: ["all", "work", "live"],
     price: 89,
     image: "assets/structured-shoulder.png",
-    description: "硬挺包型，适合手机、钱包、口红和小平板。",
+    description: "光面牛皮、硬挺包型，适合手机、钱包、口红和小平板。",
     colors: [
       { name: "焦糖棕", hex: "#9b542f" },
       { name: "黑色", hex: "#232323" },
@@ -43,12 +32,12 @@ const fallbackProducts = [
   },
   {
     id: "L02",
-    name: "Mila 托特包",
+    name: "Mila 真皮托特包",
     tag: "大容量",
     category: ["all", "work", "weekend"],
     price: 76,
     image: "assets/canvas-tote.png",
-    description: "帆布拼皮，适合上班、上课、短途旅行。",
+    description: "大容量托特结构，可按订单改成全真皮、拼皮或不同五金方案。",
     colors: [
       { name: "燕麦米", hex: "#dfd0b3" },
       { name: "橄榄绿", hex: "#657662" },
@@ -57,12 +46,12 @@ const fallbackProducts = [
   },
   {
     id: "L03",
-    name: "Nora 相机包",
+    name: "Nora 真皮相机包",
     tag: "周末款",
     category: ["all", "weekend", "live"],
     price: 59,
     image: "assets/crossbody.png",
-    description: "轻巧斜挎，拉链开合，直播间最容易讲清楚的百搭款。",
+    description: "轻巧真皮斜挎，拉链开合，适合日常出门和短视频展示。",
     colors: [
       { name: "灰褐色", hex: "#9a8372" },
       { name: "莓果红", hex: "#904e55" },
@@ -73,7 +62,6 @@ const fallbackProducts = [
 
 let site = fallbackSite;
 let products = fallbackProducts;
-let scripts = fallbackSite.scripts;
 let orderMessage = "";
 
 const cart = new Map();
@@ -88,7 +76,6 @@ const cartTotal = document.querySelector("#cartTotal");
 const checkoutLink = document.querySelector("#checkoutLink");
 const copyOrder = document.querySelector("#copyOrder");
 const cartStatus = document.querySelector("#cartStatus");
-const scriptText = document.querySelector("#scriptText");
 
 async function loadJson(path, fallback) {
   try {
@@ -112,6 +99,35 @@ function normalizeProducts(productData) {
   }));
 }
 
+function normalizeSite(siteData = {}) {
+  const merged = {
+    ...fallbackSite,
+    ...siteData,
+    hero: {
+      ...fallbackSite.hero,
+      ...(siteData.hero || {})
+    }
+  };
+
+  const oldHero =
+    merged.hero.eyebrow === "New handbag edit" ||
+    merged.hero.title === "LUNARO Bags" ||
+    merged.hero.body?.includes("直播热卖款");
+
+  if (merged.brandName === "LUNARO") {
+    merged.brandName = fallbackSite.brandName;
+    merged.brandMark = fallbackSite.brandMark;
+    merged.titleSuffix = fallbackSite.titleSuffix;
+    merged.description = fallbackSite.description;
+  }
+
+  if (oldHero) {
+    merged.hero = { ...fallbackSite.hero };
+  }
+
+  return merged;
+}
+
 function initProductState() {
   selectedColors.clear();
   quantities.clear();
@@ -128,9 +144,7 @@ function applySiteSettings() {
   const heroEyebrow = document.querySelector(".hero .eyebrow");
   const heroTitle = document.querySelector("#heroTitle");
   const heroBody = document.querySelector(".hero-copy p:not(.eyebrow)");
-  const hostEyebrow = document.querySelector(".host-copy .eyebrow");
-  const hostTitle = document.querySelector("#hostTitle");
-  const hostBody = document.querySelector(".host-copy > p:not(.eyebrow)");
+  const heroImage = document.querySelector("#heroImage");
   const description = document.querySelector('meta[name="description"]');
 
   document.title = `${site.brandName} | ${site.titleSuffix}`;
@@ -140,9 +154,10 @@ function applySiteSettings() {
   if (heroEyebrow) heroEyebrow.textContent = site.hero?.eyebrow || fallbackSite.hero.eyebrow;
   if (heroTitle) heroTitle.textContent = site.hero?.title || fallbackSite.hero.title;
   if (heroBody) heroBody.textContent = site.hero?.body || fallbackSite.hero.body;
-  if (hostEyebrow) hostEyebrow.textContent = site.host?.eyebrow || fallbackSite.host.eyebrow;
-  if (hostTitle) hostTitle.textContent = site.host?.title || fallbackSite.host.title;
-  if (hostBody) hostBody.textContent = site.host?.body || fallbackSite.host.body;
+  if (heroImage) {
+    heroImage.src = site.hero?.image || fallbackSite.hero.image;
+    heroImage.alt = site.hero?.imageAlt || fallbackSite.hero.imageAlt;
+  }
   if (checkoutLink) checkoutLink.href = site.tiktokUrl || fallbackSite.tiktokUrl;
 }
 
@@ -200,7 +215,7 @@ function renderProducts(filter = "all") {
             .join("")}
         </div>
         <div class="card-actions">
-          <button class="add-button" type="button" data-add="${product.id}">加入购物袋</button>
+          <button class="add-button" type="button" data-add="${product.id}">加入询价袋</button>
           <div class="quantity-stepper" aria-label="${product.name} 数量">
             <button type="button" data-step="${product.id}" data-dir="-1" aria-label="减少数量">-</button>
             <span>${quantities.get(product.id)}</span>
@@ -222,7 +237,7 @@ function renderCart() {
   cartTotal.textContent = money(totalPrice);
 
   if (!lines.length) {
-    cartItems.innerHTML = '<p class="cart-empty">购物袋还是空的。</p>';
+    cartItems.innerHTML = '<p class="cart-empty">询价袋还是空的。</p>';
     orderMessage = "";
     copyOrder.disabled = true;
     cartStatus.textContent = "";
@@ -245,9 +260,9 @@ function renderCart() {
     )
     .join("");
 
-  orderMessage = `你好，我想在 ${site.brandName} 下单：${lines
+  orderMessage = `你好，我想咨询 ${site.brandName} 的这些包款：${lines
     .map((item) => `${item.id} ${item.name} ${item.color} x${item.quantity}`)
-    .join("；")}。合计 ${money(totalPrice)}。`;
+    .join("；")}。参考合计 ${money(totalPrice)}。请帮我确认材质、数量价格和交期。`;
   copyOrder.disabled = false;
   cartStatus.textContent = "";
 }
@@ -338,18 +353,10 @@ copyOrder.addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(orderMessage);
-    cartStatus.textContent = "下单信息已复制。";
+    cartStatus.textContent = "询价信息已复制。";
   } catch {
     cartStatus.textContent = orderMessage;
   }
-});
-
-document.querySelectorAll("[data-script]").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-script]").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    scriptText.textContent = scripts[button.dataset.script] || "";
-  });
 });
 
 async function boot() {
@@ -364,21 +371,13 @@ async function boot() {
     ]);
   }
 
-  site = {
-    ...fallbackSite,
-    ...siteData,
-    hero: { ...fallbackSite.hero, ...siteData.hero },
-    host: { ...fallbackSite.host, ...siteData.host },
-    scripts: { ...fallbackSite.scripts, ...siteData.scripts }
-  };
-  scripts = site.scripts;
+  site = normalizeSite(siteData);
   products = normalizeProducts(productData);
 
   initProductState();
   applySiteSettings();
   renderProducts();
   renderCart();
-  scriptText.textContent = scripts.short || "";
 }
 
 boot();

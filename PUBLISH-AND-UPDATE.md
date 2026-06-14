@@ -32,7 +32,7 @@
 如果后台暂时不能用，也可以直接改这两个文件：
 
 - `data/products.json`：商品、价格、图片、颜色
-- `data/site.json`：店铺名、TikTok 链接、首页文字、AI 主播话术
+- `data/site.json`：店铺名、TikTok 链接、首页文字、首页主图
 
 改完上传到 GitHub，网站会自动更新。
 

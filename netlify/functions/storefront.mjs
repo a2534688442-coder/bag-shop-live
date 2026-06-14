@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { defaultStorefront } from "./default-data.mjs";
+import { defaultStorefront, normalizeStorefront } from "./default-data.mjs";
 
 const headers = {
   "cache-control": "no-store",
@@ -10,7 +10,7 @@ export default async () => {
   const store = getStore("bag-shop");
   const saved = await store.get("storefront", { type: "json" });
 
-  return new Response(JSON.stringify(saved || defaultStorefront()), {
+  return new Response(JSON.stringify(normalizeStorefront(saved || defaultStorefront())), {
     status: 200,
     headers
   });

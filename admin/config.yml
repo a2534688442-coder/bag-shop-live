@@ -12,7 +12,7 @@ collections:
     label: "店铺设置"
     files:
       - name: "site"
-        label: "首页与主播"
+        label: "首页设置"
         file: "data/site.json"
         format: "json"
         fields:
@@ -30,20 +30,8 @@ collections:
               - { label: "小标题", name: "eyebrow", widget: "string" }
               - { label: "大标题", name: "title", widget: "string" }
               - { label: "介绍文字", name: "body", widget: "text" }
-          - label: "AI 主播区"
-            name: "host"
-            widget: "object"
-            fields:
-              - { label: "小标题", name: "eyebrow", widget: "string" }
-              - { label: "标题", name: "title", widget: "string" }
-              - { label: "介绍文字", name: "body", widget: "text" }
-          - label: "AI 主播话术"
-            name: "scripts"
-            widget: "object"
-            fields:
-              - { label: "短视频", name: "short", widget: "text" }
-              - { label: "直播", name: "live", widget: "text" }
-              - { label: "评论回复", name: "reply", widget: "text" }
+              - { label: "主图地址", name: "image", widget: "string" }
+              - { label: "主图说明", name: "imageAlt", widget: "string" }
 
   - name: "catalog"
     label: "商品管理"

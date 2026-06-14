@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { defaultStorefront } from "./default-data.mjs";
+import { defaultStorefront, normalizeStorefront } from "./default-data.mjs";
 
 const jsonHeaders = {
   "cache-control": "no-store",
@@ -34,7 +34,7 @@ function cleanProduct(product, index) {
       ? product.category
       : ["all"],
     price: Number(product.price) || 0,
-    image: String(product.image || "assets/hero-bags.png").trim(),
+    image: String(product.image || "assets/structured-shoulder.png").trim(),
     description: String(product.description || "").trim(),
     colors
   };
@@ -45,9 +45,7 @@ function cleanPayload(input) {
   const site = {
     ...fallback.site,
     ...(input.site || {}),
-    hero: { ...fallback.site.hero, ...(input.site?.hero || {}) },
-    host: { ...fallback.site.host, ...(input.site?.host || {}) },
-    scripts: { ...fallback.site.scripts, ...(input.site?.scripts || {}) }
+    hero: { ...fallback.site.hero, ...(input.site?.hero || {}) }
   };
   const products = Array.isArray(input.products)
     ? input.products.map(cleanProduct)
@@ -73,11 +71,11 @@ export default async (request) => {
 
   if (request.method === "GET") {
     const saved = await store.get("storefront", { type: "json" });
-    return json(saved || defaultStorefront());
+    return json(normalizeStorefront(saved || defaultStorefront()));
   }
 
   if (request.method === "POST") {
-    const payload = cleanPayload(await request.json());
+    const payload = normalizeStorefront(cleanPayload(await request.json()));
     await store.setJSON("storefront", payload);
     return json({ ok: true, data: payload });
   }

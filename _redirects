@@ -2,4 +2,7 @@
 /api/admin-data  /.netlify/functions/admin-data  200
 /admin   /manage/  301
 /admin/* /manage/  200
+/assets/ai-host.png /assets/hero-smooth-leather-workshop.png 301
+/assets/hero-leather-factory.png /assets/hero-smooth-leather-workshop.png 301
+/assets/hero-bags.png /assets/hero-smooth-leather-workshop.png 301
 /*       /index.html  200

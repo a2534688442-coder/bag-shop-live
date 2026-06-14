@@ -58,11 +58,8 @@ function fillSettings() {
     "hero.eyebrow",
     "hero.title",
     "hero.body",
-    "host.title",
-    "host.body",
-    "scripts.short",
-    "scripts.live",
-    "scripts.reply"
+    "hero.image",
+    "hero.imageAlt"
   ];
 
   names.forEach((name) => {
@@ -199,7 +196,7 @@ addProductButton.addEventListener("click", () => {
     tag: "新品",
     category: ["all", "live"],
     price: 0,
-    image: "assets/hero-bags.png",
+    image: "assets/structured-shoulder.png",
     description: "",
     colors: [{ name: "默认", hex: "#dce2df" }]
   });
