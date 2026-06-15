@@ -1,17 +1,19 @@
 const fallbackSite = {
   brandName: "IMPENZA",
   brandMark: "I",
-  titleSuffix: "真皮手袋工厂",
-  description: "IMPENZA 真皮手袋工厂，展示皮料、工艺、包款和定制能力。",
+  titleSuffix: "真皮包批发工厂",
+  description: "IMPENZA 真皮包批发工厂，提供女包批发、真皮包 OEM/ODM、样品开发、报价和批量生产。",
   currency: "EUR",
   locale: "de-DE",
-  tiktokUrl: "https://www.tiktok.com/@yourshop",
+  tiktokUrl: "",
+  paymentUrl: "",
+  paymentNote: "可支持银行转账、PayPal 或 Stripe 付款链接；具体以正式报价单为准。",
   hero: {
-    eyebrow: "Genuine leather handbag factory",
+    eyebrow: "Wholesale leather bag supplier",
     title: "IMPENZA Leather Bags",
-    body: "专注真皮女包生产，展示皮料、车缝、五金和成品质感。适合品牌、电商、TikTok 卖家选款和定制。",
+    body: "面向品牌、电商卖家和批发采购客户的真皮包批发页面。选款、填数量、复制询盘，我们按材质、数量、包装和交期给你正式报价。",
     image: "assets/hero-smooth-leather-workshop.png",
-    imageAlt: "光面真皮手袋、裁片、五金和车缝设备陈列在工厂工作台上"
+    imageAlt: "真皮包、皮料裁片、五金和车缝设备陈列在工厂工作台上"
   }
 };
 
@@ -22,8 +24,11 @@ const fallbackProducts = [
     tag: "光面真皮",
     category: ["all", "work", "live"],
     price: 89,
-    image: "assets/structured-shoulder.png",
+    image: "assets/hero-smooth-leather-workshop.png",
     description: "光面牛皮、硬挺包型，适合手机、钱包、口红和小平板。",
+    moq: "MOQ 按订单确认",
+    material: "光面牛皮",
+    leadTime: "样品和大货交期另行确认",
     colors: [
       { name: "焦糖棕", hex: "#9b542f" },
       { name: "黑色", hex: "#232323" },
@@ -36,8 +41,11 @@ const fallbackProducts = [
     tag: "大容量",
     category: ["all", "work", "weekend"],
     price: 76,
-    image: "assets/canvas-tote.png",
+    image: "assets/hero-smooth-leather-workshop.png",
     description: "大容量托特结构，可按订单改成全真皮、拼皮或不同五金方案。",
+    moq: "MOQ 按订单确认",
+    material: "可做全真皮或拼皮",
+    leadTime: "按数量和包装确认",
     colors: [
       { name: "燕麦米", hex: "#dfd0b3" },
       { name: "橄榄绿", hex: "#657662" },
@@ -50,8 +58,11 @@ const fallbackProducts = [
     tag: "周末款",
     category: ["all", "weekend", "live"],
     price: 59,
-    image: "assets/crossbody.png",
+    image: "assets/hero-smooth-leather-workshop.png",
     description: "轻巧真皮斜挎，拉链开合，适合日常出门和短视频展示。",
+    moq: "MOQ 按订单确认",
+    material: "真皮",
+    leadTime: "按颜色和五金确认",
     colors: [
       { name: "灰褐色", hex: "#9a8372" },
       { name: "莓果红", hex: "#904e55" },
@@ -74,6 +85,8 @@ const cartItems = document.querySelector("#cartItems");
 const cartCount = document.querySelector("#cartCount");
 const cartTotal = document.querySelector("#cartTotal");
 const checkoutLink = document.querySelector("#checkoutLink");
+const paymentLink = document.querySelector("#paymentLink");
+const paymentNote = document.querySelector("#paymentNote");
 const copyOrder = document.querySelector("#copyOrder");
 const cartStatus = document.querySelector("#cartStatus");
 
@@ -87,16 +100,34 @@ async function loadJson(path, fallback) {
   }
 }
 
+const legacyProductImages = new Set([
+  "assets/structured-shoulder.png",
+  "assets/canvas-tote.png",
+  "assets/crossbody.png",
+  "assets/hero-bags.png",
+  "assets/ai-host.png",
+  "assets/product-placeholder-leather-workshop.png"
+]);
+
 function normalizeProducts(productData) {
   const list = Array.isArray(productData?.products) ? productData.products : fallbackProducts;
 
-  return list.map((product) => ({
-    ...product,
-    category: Array.isArray(product.category) ? product.category : ["all"],
-    colors: Array.isArray(product.colors) && product.colors.length
-      ? product.colors
-      : [{ name: "默认", hex: "#dce2df" }]
-  }));
+  return list.map((product, index) => {
+    const fallback = fallbackProducts[index % fallbackProducts.length];
+    const merged = {
+      ...product,
+      category: Array.isArray(product.category) ? product.category : ["all"],
+      colors: Array.isArray(product.colors) && product.colors.length
+        ? product.colors
+        : [{ name: "默认", hex: "#dce2df" }]
+    };
+
+    if (legacyProductImages.has(merged.image)) {
+      merged.image = fallback.image;
+    }
+
+    return merged;
+  });
 }
 
 function normalizeSite(siteData = {}) {
@@ -119,6 +150,7 @@ function normalizeSite(siteData = {}) {
     merged.brandMark = fallbackSite.brandMark;
     merged.titleSuffix = fallbackSite.titleSuffix;
     merged.description = fallbackSite.description;
+    merged.paymentNote = fallbackSite.paymentNote;
   }
 
   if (oldHero) {
@@ -134,7 +166,7 @@ function initProductState() {
 
   products.forEach((product) => {
     selectedColors.set(product.id, product.colors[0].name);
-    quantities.set(product.id, 1);
+    quantities.set(product.id, 100);
   });
 }
 
@@ -158,7 +190,41 @@ function applySiteSettings() {
     heroImage.src = site.hero?.image || fallbackSite.hero.image;
     heroImage.alt = site.hero?.imageAlt || fallbackSite.hero.imageAlt;
   }
-  if (checkoutLink) checkoutLink.href = site.tiktokUrl || fallbackSite.tiktokUrl;
+  if (checkoutLink) {
+    if (site.tiktokUrl) {
+      checkoutLink.href = site.tiktokUrl;
+      checkoutLink.textContent = "联系我们";
+      checkoutLink.classList.remove("disabled-link");
+      checkoutLink.removeAttribute("aria-disabled");
+      checkoutLink.setAttribute("target", "_blank");
+      checkoutLink.setAttribute("rel", "noreferrer");
+    } else {
+      checkoutLink.href = "#payment";
+      checkoutLink.textContent = "联系链接待确认";
+      checkoutLink.classList.add("disabled-link");
+      checkoutLink.setAttribute("aria-disabled", "true");
+      checkoutLink.removeAttribute("target");
+      checkoutLink.removeAttribute("rel");
+    }
+  }
+  if (paymentNote) paymentNote.textContent = site.paymentNote || fallbackSite.paymentNote;
+  if (paymentLink) {
+    if (site.paymentUrl) {
+      paymentLink.href = site.paymentUrl;
+      paymentLink.textContent = "打开付款链接";
+      paymentLink.classList.remove("disabled-link");
+      paymentLink.removeAttribute("aria-disabled");
+      paymentLink.setAttribute("target", "_blank");
+      paymentLink.setAttribute("rel", "noreferrer");
+    } else {
+      paymentLink.href = "#payment";
+      paymentLink.textContent = "报价确认后发送付款方式";
+      paymentLink.classList.add("disabled-link");
+      paymentLink.setAttribute("aria-disabled", "true");
+      paymentLink.removeAttribute("target");
+      paymentLink.removeAttribute("rel");
+    }
+  }
 }
 
 function money(amount) {
@@ -198,6 +264,20 @@ function renderProducts(filter = "all") {
           <span class="price">${money(product.price)}</span>
         </div>
         <p>${product.description}</p>
+        <dl class="product-specs">
+          <div>
+            <dt>MOQ</dt>
+            <dd>${product.moq || "按订单确认"}</dd>
+          </div>
+          <div>
+            <dt>材质</dt>
+            <dd>${product.material || "按需求确认"}</dd>
+          </div>
+          <div>
+            <dt>交期</dt>
+            <dd>${product.leadTime || "报价时确认"}</dd>
+          </div>
+        </dl>
         <div class="swatches" aria-label="${product.name} 颜色">
           ${product.colors
             .map(
@@ -215,10 +295,18 @@ function renderProducts(filter = "all") {
             .join("")}
         </div>
         <div class="card-actions">
-          <button class="add-button" type="button" data-add="${product.id}">加入询价袋</button>
-          <div class="quantity-stepper" aria-label="${product.name} 数量">
+          <button class="add-button" type="button" data-add="${product.id}">加入询盘单</button>
+          <div class="quantity-stepper" aria-label="${product.name} 采购数量">
             <button type="button" data-step="${product.id}" data-dir="-1" aria-label="减少数量">-</button>
-            <span>${quantities.get(product.id)}</span>
+            <input
+              type="number"
+              min="1"
+              max="99999"
+              step="10"
+              value="${quantities.get(product.id)}"
+              data-quantity="${product.id}"
+              aria-label="${product.name} 采购数量"
+            >
             <button type="button" data-step="${product.id}" data-dir="1" aria-label="增加数量">+</button>
           </div>
         </div>
@@ -237,7 +325,7 @@ function renderCart() {
   cartTotal.textContent = money(totalPrice);
 
   if (!lines.length) {
-    cartItems.innerHTML = '<p class="cart-empty">询价袋还是空的。</p>';
+    cartItems.innerHTML = '<p class="cart-empty">询盘单还是空的。</p>';
     orderMessage = "";
     copyOrder.disabled = true;
     cartStatus.textContent = "";
@@ -260,9 +348,9 @@ function renderCart() {
     )
     .join("");
 
-  orderMessage = `你好，我想咨询 ${site.brandName} 的这些包款：${lines
+  orderMessage = `你好，我想咨询 ${site.brandName} 的批发报价：${lines
     .map((item) => `${item.id} ${item.name} ${item.color} x${item.quantity}`)
-    .join("；")}。参考合计 ${money(totalPrice)}。请帮我确认材质、数量价格和交期。`;
+    .join("；")}。页面参考金额 ${money(totalPrice)}。请帮我确认 MOQ、材质、样品费、批量单价、付款方式和交期。`;
   copyOrder.disabled = false;
   cartStatus.textContent = "";
 }
@@ -320,7 +408,7 @@ productGrid.addEventListener("click", (event) => {
 
   if (step) {
     const id = step.dataset.step;
-    const next = Math.max(1, Math.min(9, quantities.get(id) + Number(step.dataset.dir)));
+    const next = Math.max(1, Math.min(99999, quantities.get(id) + Number(step.dataset.dir) * 10));
     quantities.set(id, next);
     renderProducts(currentFilter());
   }
@@ -328,6 +416,13 @@ productGrid.addEventListener("click", (event) => {
   if (add) {
     addToCart(add.dataset.add);
   }
+});
+
+productGrid.addEventListener("input", (event) => {
+  const input = event.target.closest("[data-quantity]");
+  if (!input) return;
+  const next = Math.max(1, Math.min(99999, Number(input.value) || 1));
+  quantities.set(input.dataset.quantity, next);
 });
 
 document.querySelector(".cart-open").addEventListener("click", openCart);
@@ -353,7 +448,7 @@ copyOrder.addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(orderMessage);
-    cartStatus.textContent = "询价信息已复制。";
+    cartStatus.textContent = "批发询盘已复制。";
   } catch {
     cartStatus.textContent = orderMessage;
   }

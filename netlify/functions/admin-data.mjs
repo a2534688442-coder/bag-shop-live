@@ -34,8 +34,11 @@ function cleanProduct(product, index) {
       ? product.category
       : ["all"],
     price: Number(product.price) || 0,
-    image: String(product.image || "assets/structured-shoulder.png").trim(),
+    image: String(product.image || "assets/hero-smooth-leather-workshop.png").trim(),
     description: String(product.description || "").trim(),
+    moq: String(product.moq || "MOQ 按订单确认").trim(),
+    material: String(product.material || "按需求确认").trim(),
+    leadTime: String(product.leadTime || "报价时确认").trim(),
     colors
   };
 }

@@ -55,6 +55,8 @@ function fillSettings() {
     "currency",
     "locale",
     "tiktokUrl",
+    "paymentUrl",
+    "paymentNote",
     "hero.eyebrow",
     "hero.title",
     "hero.body",
@@ -93,6 +95,9 @@ function renderProducts() {
         <label>标签<input data-key="tag" value="${product.tag || ""}"></label>
         <label>价格<input data-key="price" type="number" min="0" step="1" value="${product.price || 0}"></label>
         <label class="wide">图片地址<input data-key="image" value="${product.image || ""}"></label>
+        <label>MOQ<input data-key="moq" value="${product.moq || ""}"></label>
+        <label>材质<input data-key="material" value="${product.material || ""}"></label>
+        <label class="wide">交期<input data-key="leadTime" value="${product.leadTime || ""}"></label>
         <label class="wide">分类
           <input data-key="category" value="${(product.category || ["all"]).join(", ")}">
         </label>
@@ -196,8 +201,11 @@ addProductButton.addEventListener("click", () => {
     tag: "新品",
     category: ["all", "live"],
     price: 0,
-    image: "assets/structured-shoulder.png",
+    image: "assets/hero-smooth-leather-workshop.png",
     description: "",
+    moq: "MOQ 按订单确认",
+    material: "按需求确认",
+    leadTime: "报价时确认",
     colors: [{ name: "默认", hex: "#dce2df" }]
   });
   renderProducts();

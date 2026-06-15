@@ -22,7 +22,9 @@ collections:
           - { label: "网站描述", name: "description", widget: "text" }
           - { label: "货币", name: "currency", widget: "string", default: "EUR" }
           - { label: "数字地区格式", name: "locale", widget: "string", default: "de-DE" }
-          - { label: "TikTok 链接", name: "tiktokUrl", widget: "string" }
+          - { label: "联系链接（WhatsApp / 邮箱 / TikTok，可留空）", name: "tiktokUrl", widget: "string", required: false }
+          - { label: "付款链接（PayPal / Stripe / 银行付款页，可留空）", name: "paymentUrl", widget: "string", required: false }
+          - { label: "付款说明", name: "paymentNote", widget: "text" }
           - label: "首页主视觉"
             name: "hero"
             widget: "object"
@@ -58,6 +60,9 @@ collections:
               - { label: "价格", name: "price", widget: "number", value_type: "float", min: 0 }
               - { label: "商品图片", name: "image", widget: "image" }
               - { label: "描述", name: "description", widget: "text" }
+              - { label: "MOQ", name: "moq", widget: "string" }
+              - { label: "材质", name: "material", widget: "string" }
+              - { label: "交期", name: "leadTime", widget: "string" }
               - label: "颜色"
                 name: "colors"
                 widget: "list"

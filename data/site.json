@@ -1,16 +1,18 @@
 {
   "brandName": "IMPENZA",
   "brandMark": "I",
-  "titleSuffix": "真皮手袋工厂",
-  "description": "IMPENZA 真皮手袋工厂，展示皮料、工艺、包款和定制能力。",
+  "titleSuffix": "真皮包批发工厂",
+  "description": "IMPENZA 真皮包批发工厂，提供女包批发、真皮包 OEM/ODM、样品开发、报价和批量生产。",
   "currency": "EUR",
   "locale": "de-DE",
-  "tiktokUrl": "https://www.tiktok.com/@yourshop",
+  "tiktokUrl": "",
+  "paymentUrl": "",
+  "paymentNote": "可支持银行转账、PayPal 或 Stripe 付款链接；具体以正式报价单为准。",
   "hero": {
-    "eyebrow": "Genuine leather handbag factory",
+    "eyebrow": "Wholesale leather bag supplier",
     "title": "IMPENZA Leather Bags",
-    "body": "专注真皮女包生产，展示皮料、车缝、五金和成品质感。适合品牌、电商、TikTok 卖家选款和定制。",
+    "body": "面向品牌、电商卖家和批发采购客户的真皮包批发页面。选款、填数量、复制询盘，我们按材质、数量、包装和交期给你正式报价。",
     "image": "assets/hero-smooth-leather-workshop.png",
-    "imageAlt": "光面真皮手袋、裁片、五金和车缝设备陈列在工厂工作台上"
+    "imageAlt": "真皮包、皮料裁片、五金和车缝设备陈列在工厂工作台上"
   }
 }

@@ -54,11 +54,16 @@
 进去后可以改：
 
 - 店铺名
-- TikTok 链接
+- 联系链接
+- 付款链接
+- 付款说明
 - 首页文案
 - 首页主图
 - 商品名
-- 商品价格
+- 商品参考单价
+- MOQ
+- 材质
+- 交期
 - 商品图片地址
 - 商品颜色
 
@@ -68,9 +73,8 @@
 
 现在后台的图片字段可以填：
 
-- 已有图片：`assets/structured-shoulder.png`
-- 已有图片：`assets/canvas-tote.png`
-- 已有图片：`assets/crossbody.png`
+- 商品图先用首页同款占位图：`assets/hero-smooth-leather-workshop.png`
+- 以后有实拍图后，在后台商品图片里替换成你的实拍图地址
 - 外部图片链接：`https://...`
 
 如果你想直接在后台上传图片，我可以继续给后台加“上传图片”按钮。
